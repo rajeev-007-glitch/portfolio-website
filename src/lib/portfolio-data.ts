@@ -31,6 +31,7 @@ export type CaseStudy = {
   action: string;
   outcome: string;
   tech: string[];
+  href?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -108,6 +109,22 @@ export const caseStudies: CaseStudy[] = [
     outcome:
       "Significantly reduced infrastructure spend, less environment drift, and standardized CI/CD across frameworks.",
     tech: ["AWS Lambda", "API Gateway", "EventBridge", "CloudFormation", "EKS", "GitLab CI", "PHP"],
+  },
+  {
+    id: "node-debug",
+    index: "06",
+    title: "Alert-Driven Node Debug Automation",
+    from: "Manual evidence collection",
+    to: "Queue-backed Kubernetes automation",
+    headline: "Fresh diagnostics without waiting for manual commands",
+    context:
+      "A node-level failure mode could break signed cloud API calls, while the useful evidence lived in short-lived host logs and system diagnostics.",
+    action:
+      "Built an anonymized alert-to-collection pipeline using structured node labels, a webhook relay, queueing, KEDA ScaledJobs, scoped debug pods, cooldown markers and DLQ alerting.",
+    outcome:
+      "Converted a fragile manual runbook into a repeatable workflow that collects evidence quickly, retries safely and fails visibly.",
+    tech: ["Kubernetes", "Grafana", "Loki", "KEDA", "SQS", "Lambda", "Terraform"],
+    href: "/node-debug-automation",
   },
 ];
 

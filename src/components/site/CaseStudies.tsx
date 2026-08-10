@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Minus, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
 import { caseStudies } from "@/lib/portfolio-data";
 import { SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
@@ -73,6 +73,15 @@ export function CaseStudies() {
                         </span>
                       ))}
                     </div>
+                    {cs.href ? (
+                      <a
+                        href={cs.href}
+                        className="inline-flex w-fit items-center gap-2 rounded-md border border-primary/35 bg-primary/10 px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/20 sm:col-span-3"
+                      >
+                        View 3D case study
+                        <ArrowUpRight className="size-4" aria-hidden="true" />
+                      </a>
+                    ) : null}
                   </div>
                 </article>
                 </Tilt>
