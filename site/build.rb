@@ -115,7 +115,11 @@ class Site
     %(<ul class="tags" aria-label="Topics">#{items.map { |item| "<li>#{escape(item)}</li>" }.join}</ul>)
   end
 
-  def project_diagram(diagram_title, diagram_steps)
+  def architecture_board(architecture)
+    template("architecture-board", binding)
+  end
+
+  def project_diagram(diagram_title, architecture)
     template("project-diagram", binding)
   end
 

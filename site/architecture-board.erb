@@ -1,0 +1,27 @@
+<div class="architecture-board" data-architecture-board>
+  <ol class="architecture-stages">
+    <% architecture.fetch('stages').each do |stage, services, flow| -%>
+    <li class="architecture-stage<%= ' stage-serial' if flow == 'serial' %>">
+      <span class="stage-label"><%= escape(stage) %></span>
+      <ul class="architecture-services">
+        <% services.each do |icon, label, detail| -%>
+        <li class="architecture-service">
+          <span class="service-object service-<%= escape(icon) %>" aria-hidden="true">
+            <span class="service-solid">
+              <span class="service-face service-top"><span class="story-icon icon-<%= escape(icon) %>"><i></i></span></span>
+              <span class="service-face service-front"></span>
+              <span class="service-face service-right"></span>
+            </span>
+          </span>
+          <strong><%= escape(label) %></strong>
+          <span class="service-detail"><%= escape(detail) %></span>
+        </li>
+        <% end -%>
+      </ul>
+    </li>
+    <% end -%>
+  </ol>
+  <% if architecture['note'] -%>
+  <p class="architecture-note"><%= escape(architecture.fetch('note')) %></p>
+  <% end -%>
+</div>

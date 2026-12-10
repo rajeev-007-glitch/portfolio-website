@@ -12,7 +12,13 @@
       </div>
       <div class="intro-art" aria-hidden="true">
         <span class="intro-orbit"></span>
-        <span class="story-icon icon-cloud"><i></i></span>
+        <span class="service-object service-cloud intro-object">
+          <span class="service-solid">
+            <span class="service-face service-top"><span class="story-icon icon-cloud"><i></i></span></span>
+            <span class="service-face service-front"></span>
+            <span class="service-face service-right"></span>
+          </span>
+        </span>
         <span class="intro-satellite intro-aws">AWS</span>
         <span class="intro-satellite intro-kube"><span class="story-icon icon-cluster"><i></i></span></span>
       </div>
@@ -40,6 +46,9 @@
               <div><dt><%= escape(metric.fetch('label')) %></dt><dd><%= escape("#{metric['prefix']}#{metric.fetch('value')}#{metric.fetch('suffix')}") %></dd></div>
             </dl>
             <% end -%>
+            <div class="chapter-board">
+              <%= architecture_board(@data.fetch('architectures').fetch(chapter.fetch(:project))) %>
+            </div>
             <a class="text-link" href="#cs-<%= chapter.fetch(:project) %>">Read the case study</a>
           </div>
         </article>
@@ -47,19 +56,10 @@
       </div>
       <div class="story-console">
         <div class="story-window" data-story-window aria-hidden="true">
-          <% [
-            { title: 'Cloud platform', symbols: %w[cloud aws cluster], labels: ['Cloud', 'AWS', 'Amazon EKS'] },
-            { title: 'Database migration', symbols: %w[database queue database], labels: ['PostgreSQL 7', 'Migration', 'PostgreSQL 17'] },
-            { title: 'Observability platform', symbols: %w[cluster signals dashboard], labels: ['Workloads', 'Metrics · Logs · Traces', 'Grafana'] },
-            { title: 'Node diagnostics', symbols: %w[signals queue cloud], labels: ['Grafana alert', 'SQS · KEDA', 'Object storage'] }
-          ].each_with_index do |scene, index| -%>
+          <% chapters.each_with_index do |chapter, index| -%>
           <div class="story-scene<%= ' is-current' if index.zero? %>" data-scene>
-            <p><%= escape(scene.fetch(:title)) %></p>
-            <div class="scene-network">
-              <% scene.fetch(:symbols).zip(scene.fetch(:labels)).each do |symbol, label| -%>
-              <div class="scene-node"><span class="story-icon icon-<%= symbol %>"><i></i></span><span><%= escape(label) %></span></div>
-              <% end -%>
-            </div>
+            <p><%= escape(chapter.fetch(:label)) %></p>
+            <%= architecture_board(@data.fetch('architectures').fetch(chapter.fetch(:project))) %>
           </div>
           <% end -%>
         </div>
@@ -86,7 +86,7 @@
           <h3><%= escape(study.fetch('title')) %></h3>
           <p><%= escape(study.fetch('outcome')) %></p>
           <%= tags(study.fetch('tech')) %>
-          <%= project_diagram(study.fetch('title'), study.fetch('diagram')) %>
+          <%= project_diagram(study.fetch('title'), @data.fetch('architectures').fetch(study.fetch('id'))) %>
           <details><summary>Project details</summary>
             <p><%= escape(study.fetch('context')) %></p>
             <p><%= escape(study.fetch('action')) %></p>
@@ -109,18 +109,18 @@
           <% end -%>
         </ol>
         <%= tags(@data.fetch('incidentTech')) %>
-        <%= project_diagram("Incident-management workflow", [["signals", "Incident in Slack", "Severity and service context"], ["cluster", "Incident service on EKS", "Owners, war room, and Grafana alerts"], ["dashboard", "Resolution and review", "Bedrock postmortem and PostgreSQL history"]]) %>
+        <%= project_diagram("Incident-management workflow", @data.fetch('architectures').fetch('incident-platform')) %>
       </details>
       <details id="platform-bot">
         <summary>Platform Intelligence Bot</summary>
         <p>An internal Slack assistant that draws on runbooks, incident histories and resolved tickets. It surfaces relevant debugging steps and previous solutions in active support threads.</p>
-        <%= project_diagram("Platform assistant workflow", [["signals", "Slack support thread", "A developer asks a platform question"], ["database", "Platform knowledge", "Runbooks, incident histories, and resolved tickets"], ["dashboard", "Relevant findings", "Debugging steps and previous solutions in Slack"]]) %>
+        <%= project_diagram("Platform assistant workflow", @data.fetch('architectures').fetch('platform-bot')) %>
       </details>
       <details id="instrumentation">
         <summary>Application Instrumentation SDK</summary>
         <p>Internal Node.js and Python packages publish custom metrics, structured logs and traces with consistent names so teams can query them through Grafana.</p>
         <%= tags(['Node.js', 'Python', 'Prometheus', 'Loki', 'Tempo', 'Grafana']) %>
-        <%= project_diagram("Instrumentation pipeline", [["cluster", "Node.js and Python apps", "Shared instrumentation packages"], ["signals", "Standardized telemetry", "Metrics, structured logs, and traces"], ["dashboard", "Grafana", "Consistent queries and dashboards"]]) %>
+        <%= project_diagram("Instrumentation pipeline", @data.fetch('architectures').fetch('instrumentation')) %>
       </details>
     </div>
   </section>

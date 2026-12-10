@@ -15,23 +15,6 @@
         "Amazon EKS",
         "Terraform",
         "GitLab CI"
-      ],
-      "diagram": [
-        [
-          "cluster",
-          "Self-hosted clusters",
-          "Kubernetes v1.22"
-        ],
-        [
-          "queue",
-          "Fleet migration",
-          "Terraform and GitLab CI"
-        ],
-        [
-          "aws",
-          "Amazon EKS",
-          "Managed fleet on v1.34"
-        ]
       ]
     },
     {
@@ -49,23 +32,6 @@
         "MySQL",
         "Amazon RDS",
         "Terraform"
-      ],
-      "diagram": [
-        [
-          "database",
-          "Source databases",
-          "PostgreSQL 7 on RDS"
-        ],
-        [
-          "queue",
-          "Migration",
-          "150 databases moved"
-        ],
-        [
-          "database",
-          "Target databases",
-          "PostgreSQL 17 on RDS"
-        ]
       ]
     },
     {
@@ -82,23 +48,6 @@
         "AWS CodeArtifact",
         "Nexus",
         "GitLab CI"
-      ],
-      "diagram": [
-        [
-          "database",
-          "Self-hosted Nexus",
-          "2 TB of stored artifacts"
-        ],
-        [
-          "queue",
-          "Package migration",
-          "Stale packages removed"
-        ],
-        [
-          "aws",
-          "AWS CodeArtifact",
-          "100 GB of stored artifacts"
-        ]
       ]
     },
     {
@@ -118,23 +67,6 @@
         "Grafana",
         "New Relic",
         "Sentry"
-      ],
-      "diagram": [
-        [
-          "cluster",
-          "Workloads",
-          "Logs, metrics and traces"
-        ],
-        [
-          "signals",
-          "Signal backends",
-          "Loki, Prometheus and Tempo"
-        ],
-        [
-          "dashboard",
-          "Grafana",
-          "Dashboards and alerting"
-        ]
       ]
     },
     {
@@ -155,23 +87,6 @@
         "EKS",
         "GitLab CI",
         "PHP"
-      ],
-      "diagram": [
-        [
-          "cloud",
-          "Legacy services",
-          "EC2, PHP and Jenkins"
-        ],
-        [
-          "queue",
-          "Delivery pipeline",
-          "Standardized GitLab CI"
-        ],
-        [
-          "cluster",
-          "Modern workloads",
-          "Amazon EKS and Lambda"
-        ]
       ]
     },
     {
@@ -193,24 +108,7 @@
         "Lambda",
         "Terraform"
       ],
-      "href": "/blog/kubernetes-node-debug-automation",
-      "diagram": [
-        [
-          "signals",
-          "Node alert",
-          "Grafana and Loki"
-        ],
-        [
-          "queue",
-          "Collection jobs",
-          "SQS and KEDA"
-        ],
-        [
-          "cloud",
-          "Evidence bundle",
-          "Object storage and retry handling"
-        ]
-      ]
+      "href": "/blog/kubernetes-node-debug-automation"
     }
   ],
   "certifications": [
@@ -476,5 +374,416 @@
         "Slack Bot / Agent Development"
       ]
     }
-  ]
+  ],
+  "architectures": {
+    "k8s": {
+      "stages": [
+        [
+          "Starting point",
+          [
+            [
+              "cluster",
+              "Self-hosted Kubernetes",
+              "Fleet running versions as old as v1.22"
+            ]
+          ]
+        ],
+        [
+          "Migration tooling",
+          [
+            [
+              "queue",
+              "GitLab CI",
+              "Delivery pipelines"
+            ],
+            [
+              "aws",
+              "Terraform",
+              "AWS infrastructure configuration"
+            ]
+          ]
+        ],
+        [
+          "Managed platform",
+          [
+            [
+              "cluster",
+              "Amazon EKS",
+              "12 clusters · upgraded through v1.32 to v1.34"
+            ]
+          ]
+        ]
+      ],
+      "note": "The EKS upgrades eliminated about $22K/year in Extended Support costs."
+    },
+    "db": {
+      "stages": [
+        [
+          "Source",
+          [
+            [
+              "database",
+              "Amazon RDS",
+              "150 PostgreSQL 7 databases"
+            ]
+          ]
+        ],
+        [
+          "Migration",
+          [
+            [
+              "queue",
+              "Upgrade workflow",
+              "Migration and database upgrades"
+            ]
+          ]
+        ],
+        [
+          "Destination",
+          [
+            [
+              "database",
+              "PostgreSQL 17",
+              "Zero downtime and zero data loss"
+            ]
+          ]
+        ]
+      ],
+      "note": "The MySQL upgrades were a separate part of the database modernization."
+    },
+    "artifacts": {
+      "stages": [
+        [
+          "Source",
+          [
+            [
+              "database",
+              "Self-hosted Nexus",
+              "2 TB of artifacts"
+            ]
+          ]
+        ],
+        [
+          "Package move",
+          [
+            [
+              "queue",
+              "Repository migration",
+              "Removed stale packages during the move"
+            ]
+          ]
+        ],
+        [
+          "Destination",
+          [
+            [
+              "aws",
+              "AWS CodeArtifact",
+              "100 GB retained"
+            ],
+            [
+              "queue",
+              "GitLab CI",
+              "Build pipeline consumers"
+            ]
+          ]
+        ]
+      ],
+      "note": "The migration retained build availability while removing the self-hosted repository as a single point of failure."
+    },
+    "obs": {
+      "stages": [
+        [
+          "Signal producers",
+          [
+            [
+              "cluster",
+              "Application workloads",
+              "Standardized telemetry across frameworks"
+            ]
+          ]
+        ],
+        [
+          "Signal backends",
+          [
+            [
+              "signals",
+              "Prometheus",
+              "Metrics"
+            ],
+            [
+              "database",
+              "Loki",
+              "Logs"
+            ],
+            [
+              "queue",
+              "Tempo",
+              "Traces"
+            ]
+          ]
+        ],
+        [
+          "Operational views",
+          [
+            [
+              "dashboard",
+              "Grafana dashboards",
+              "Adapt to each environment"
+            ],
+            [
+              "signals",
+              "Alerting",
+              "Signals across logs, metrics and traces"
+            ]
+          ]
+        ]
+      ],
+      "note": "Each signal has its own backend. Grafana brings those signals together for investigation."
+    },
+    "legacy": {
+      "stages": [
+        [
+          "Starting point",
+          [
+            [
+              "cloud",
+              "EC2 monoliths",
+              "Legacy application workloads"
+            ],
+            [
+              "queue",
+              "Jenkins",
+              "Legacy delivery pipelines"
+            ]
+          ]
+        ],
+        [
+          "Modern delivery",
+          [
+            [
+              "queue",
+              "GitLab CI",
+              "Standardized delivery"
+            ],
+            [
+              "aws",
+              "CloudFormation",
+              "Infrastructure automation"
+            ]
+          ]
+        ],
+        [
+          "Runtime targets",
+          [
+            [
+              "cluster",
+              "Amazon EKS",
+              "Containerized workloads"
+            ],
+            [
+              "cloud",
+              "AWS serverless",
+              "Lambda, API Gateway and EventBridge"
+            ]
+          ]
+        ]
+      ]
+    },
+    "node-debug": {
+      "stages": [
+        [
+          "Detect",
+          [
+            [
+              "signals",
+              "Log-derived Grafana alert",
+              "Node context from Loki"
+            ]
+          ]
+        ],
+        [
+          "Dispatch",
+          [
+            [
+              "cloud",
+              "Webhook relay",
+              "Validate firing alerts"
+            ],
+            [
+              "queue",
+              "SQS",
+              "Queue collection tasks"
+            ],
+            [
+              "cluster",
+              "KEDA ScaledJob",
+              "Start an on-demand worker"
+            ]
+          ],
+          "serial"
+        ],
+        [
+          "Collect and retain",
+          [
+            [
+              "cluster",
+              "Node debug pod",
+              "Collect time-sensitive host diagnostics"
+            ],
+            [
+              "database",
+              "Object storage",
+              "Store diagnostic bundles"
+            ]
+          ],
+          "serial"
+        ]
+      ],
+      "note": "Cooldown markers suppress duplicate runs. Collection failures retry through SQS before dead-letter alerting."
+    },
+    "incident-platform": {
+      "stages": [
+        [
+          "Intake",
+          [
+            [
+              "signals",
+              "Slack workflow",
+              "Service, impact and severity"
+            ],
+            [
+              "database",
+              "Port catalog",
+              "Service ownership and metadata"
+            ]
+          ]
+        ],
+        [
+          "Coordination",
+          [
+            [
+              "cluster",
+              "Python service on EKS",
+              "Orchestrates the incident lifecycle"
+            ],
+            [
+              "dashboard",
+              "Grafana",
+              "Dashboards and firing alerts"
+            ]
+          ]
+        ],
+        [
+          "Resolution",
+          [
+            [
+              "cloud",
+              "AWS Bedrock",
+              "Structured postmortem"
+            ],
+            [
+              "database",
+              "PostgreSQL",
+              "Incident history and audit trail"
+            ]
+          ]
+        ]
+      ],
+      "note": "P0 and P1 incidents page the on-call team. Resolution triggers a postmortem and review scheduling."
+    },
+    "platform-bot": {
+      "stages": [
+        [
+          "Input",
+          [
+            [
+              "signals",
+              "Slack support thread",
+              "A developer asks a platform question"
+            ]
+          ]
+        ],
+        [
+          "Knowledge",
+          [
+            [
+              "database",
+              "Runbooks",
+              "Known debugging steps"
+            ],
+            [
+              "database",
+              "Incident history",
+              "Prior fixes and resolved tickets"
+            ]
+          ]
+        ],
+        [
+          "Response",
+          [
+            [
+              "dashboard",
+              "Platform assistant",
+              "Surfaces relevant findings in the thread"
+            ]
+          ]
+        ]
+      ]
+    },
+    "instrumentation": {
+      "stages": [
+        [
+          "Application layer",
+          [
+            [
+              "cluster",
+              "Node.js applications",
+              "Internal SDK"
+            ],
+            [
+              "cluster",
+              "Python applications",
+              "Internal SDK"
+            ]
+          ]
+        ],
+        [
+          "Common instrumentation",
+          [
+            [
+              "signals",
+              "Application packages",
+              "Consistent names for metrics, logs and traces"
+            ]
+          ]
+        ],
+        [
+          "Observability",
+          [
+            [
+              "signals",
+              "Prometheus",
+              "Metrics"
+            ],
+            [
+              "database",
+              "Loki",
+              "Logs"
+            ],
+            [
+              "queue",
+              "Tempo",
+              "Traces"
+            ],
+            [
+              "dashboard",
+              "Grafana",
+              "Queries and dashboards"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
 }

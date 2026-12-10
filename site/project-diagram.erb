@@ -1,11 +1,4 @@
 <figure class="case-diagram" data-case-diagram>
   <figcaption><span>Architecture</span><strong><%= escape(diagram_title) %></strong></figcaption>
-  <ol class="diagram-flow">
-    <% diagram_steps.each do |icon, label, detail| -%>
-    <li>
-      <span class="story-icon icon-<%= escape(icon) %>" aria-hidden="true"><i></i></span>
-      <div class="diagram-label"><strong><%= escape(label) %></strong><span><%= escape(detail) %></span></div>
-    </li>
-    <% end -%>
-  </ol>
+  <%= architecture_board(architecture) %>
 </figure>
