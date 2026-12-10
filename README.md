@@ -29,6 +29,8 @@ Run `npm run dev` and open <http://127.0.0.1:4173>. This uses Node.js and npm to
 
 For GitHub Pages, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The included workflow runs on pushes to `main` and can also run from the Actions tab. Pages supplies the public URL to the build.
 
+For Vercel, import this repository with the repository root as the Root Directory. The checked-in `vercel.json` sets the build command and serves the generated `dist/` directory. The build uses Vercel’s production domain for canonical links and RSS when system environment variables are exposed. Set `SITE_URL` to override it.
+
 For another static host, set `SITE_URL` to the public base URL (including any project subpath), build with `ruby site/build.rb`, and serve `dist/`. The public URL is used for canonical links, RSS, and the sitemap. To override the existing Formspree contact endpoint, set `CONTACT_FORM_URL` in the build environment or as a GitHub Actions repository variable.
 
 The previous `/node-debug-automation/` URL serves the article with a canonical link to the new blog address on production builds.

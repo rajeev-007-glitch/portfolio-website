@@ -57,7 +57,9 @@ class Site
   def initialize
     @data = JSON.parse(File.read(File.join(__dir__, "portfolio.json")))
     @profile = @data.fetch("profile")
-    @site_url = ENV.fetch("SITE_URL", "").sub(%r{/+$}, "")
+    production_host = ENV.fetch("VERCEL_PROJECT_PRODUCTION_URL", "")
+    default_url = production_host.empty? ? "" : "https://#{production_host}"
+    @site_url = ENV.fetch("SITE_URL", default_url).sub(%r{/+$}, "")
     unless @site_url.empty? || @site_url.match?(%r{\Ahttps?://[^/?#\s]+(?:/[^?#\s]*)?\z})
       raise "SITE_URL must be an absolute HTTP(S) URL without a query or fragment."
     end
