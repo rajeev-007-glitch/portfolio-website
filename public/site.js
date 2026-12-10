@@ -81,55 +81,45 @@ if (showcase) {
   });
 }
 
-const story = document.querySelector("[data-story]");
+const story = document.querySelector("[data-scroll-story]");
 if (story) {
-  const motion = window.matchMedia("(min-width: 53.01rem) and (prefers-reduced-motion: no-preference)");
-  const intro = story.querySelector("[data-story-intro]");
-  const rack = story.querySelector("[data-story-object]");
+  const chapters = Array.from(story.querySelectorAll("[data-chapter]"));
+  const scenes = Array.from(story.querySelectorAll("[data-scene]"));
+  const links = Array.from(story.querySelectorAll("[data-story-index] a"));
+  let active = -1;
   let frame = null;
-  let lastPaint = null;
-  let progress = 0;
 
-  function renderStory(now) {
+  function showChapter(index) {
+    if (active === index) return;
+    if (active >= 0) {
+      scenes[active].classList.remove("is-current");
+      links[active].removeAttribute("aria-current");
+    }
+    scenes[index].classList.add("is-current");
+    links[index].setAttribute("aria-current", "step");
+    active = index;
+  }
+
+  function followStory() {
     frame = null;
-    const { top, height } = intro.getBoundingClientRect();
-    const target = Math.max(0, Math.min(1, (-top / height - 0.12) / 0.62));
-    const elapsed = lastPaint === null ? 16 : Math.min(now - lastPaint, 40);
-    const difference = target - progress;
-    progress = Math.abs(difference) < 0.002 ? target : progress + difference * (1 - Math.exp(-elapsed / 100));
+    const readingLine = window.innerHeight * 0.52;
+    let index = 0;
 
-    const travel = Math.min(window.innerWidth * 0.46, 552);
-    rack.style.setProperty("--rack-x", `${-progress * travel}px`);
-    rack.style.setProperty("--rack-y", `${-Math.sin(progress * Math.PI) * 24}px`);
-    rack.style.setProperty("--rack-tilt", `${-progress * 6}deg`);
-    rack.style.setProperty("--rack-scale", String(1 - progress * 0.14));
+    for (let i = 1; i < chapters.length; i += 1) {
+      if (chapters[i].getBoundingClientRect().top > readingLine) break;
+      index = i;
+    }
 
-    lastPaint = progress === target ? null : now;
-    if (lastPaint !== null) scheduleStory();
+    showChapter(index);
   }
 
   function scheduleStory() {
-    if (motion.matches && frame === null) frame = window.requestAnimationFrame(renderStory);
+    if (frame === null) frame = window.requestAnimationFrame(followStory);
   }
 
-  function setStoryMode() {
-    story.classList.toggle("is-animated", motion.matches);
-    if (motion.matches) {
-      scheduleStory();
-      return;
-    }
-    if (frame !== null) window.cancelAnimationFrame(frame);
-    frame = null;
-    lastPaint = null;
-    progress = 0;
-    for (const property of ["--rack-x", "--rack-y", "--rack-tilt", "--rack-scale"]) {
-      rack.style.removeProperty(property);
-    }
-  }
-
+  story.classList.add("is-enhanced");
+  followStory();
   window.addEventListener("scroll", scheduleStory, { passive: true });
   window.addEventListener("resize", scheduleStory);
   window.addEventListener("pageshow", scheduleStory);
-  motion.addEventListener("change", setStoryMode);
-  setStoryMode();
 }

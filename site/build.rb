@@ -115,6 +115,10 @@ class Site
     %(<ul class="tags" aria-label="Topics">#{items.map { |item| "<li>#{escape(item)}</li>" }.join}</ul>)
   end
 
+  def project_diagram(diagram_title, diagram_steps)
+    template("project-diagram", binding)
+  end
+
   def cards(posts, path)
     posts.map do |post|
       template("post-card", binding)
