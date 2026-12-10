@@ -1,32 +1,44 @@
 <main id="main">
-  <section id="top" class="hero-stage" aria-labelledby="hero-title" data-hero>
-    <div class="container hero">
-      <div class="hero-copy">
-        <p class="kicker">DevOps &amp; Site Reliability Engineer</p>
-        <h1 id="hero-title">Cloud<br>reliability<span>.</span></h1>
-        <p class="lede">I’m Rajeev Singh Jadon. I build and operate Kubernetes platforms, migrate infrastructure, and help teams see what’s happening in production.</p>
-        <div class="actions">
-          <a class="button primary" href="#work">Explore my work</a>
-          <a class="button secondary" href="./blog/">Read the blog</a>
+  <div class="story" data-story>
+    <section id="top" class="hero-stage" aria-labelledby="hero-title" data-story-intro>
+      <div class="container hero">
+        <div class="hero-copy">
+          <p class="kicker">DevOps &amp; Site Reliability Engineer</p>
+          <h1 id="hero-title">Cloud<br>reliability<span>.</span></h1>
+          <p class="lede">I’m Rajeev Singh Jadon. I build and operate Kubernetes platforms, migrate infrastructure, and help teams see what’s happening in production.</p>
+          <div class="actions">
+            <a class="button primary" href="#impact">See the results</a>
+            <a class="button secondary" href="./blog/">Read the blog</a>
+          </div>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-halo"></div>
-        <img class="hero-rack" data-hero-rack src="./compute-rack-copper.png"
-          srcset="./compute-rack-copper-small.png 560w, ./compute-rack-copper.png 960w"
-          sizes="(max-width: 736px) 85vw, 46vw" width="960" height="960"
-          fetchpriority="high" alt="">
+    </section>
+
+    <div class="story-visual" aria-hidden="true">
+      <div class="hero-art">
+        <div class="hero-object" data-story-object>
+          <img class="hero-rack" src="./server-rack.png"
+            srcset="./server-rack-small.png 560w, ./server-rack.png 960w"
+            sizes="(max-width: 848px) 82vw, 40vw" width="960" height="960"
+            fetchpriority="high" alt="">
+        </div>
       </div>
     </div>
-  </section>
 
-  <section id="impact" class="impact" aria-label="Engineering impact">
-    <dl class="container">
-      <% @data.fetch('metrics').values_at(0, 2, 4).each do |metric| -%>
-      <div><dt><%= escape(metric.fetch('label')) %></dt><dd><%= escape("#{metric['prefix']}#{metric.fetch('value')}#{metric.fetch('suffix')}") %></dd></div>
-      <% end -%>
-    </dl>
-  </section>
+    <section id="impact" class="impact" aria-labelledby="impact-title">
+      <div class="container impact-inner">
+        <div class="impact-copy">
+          <h2 id="impact-title">Engineering<br>impact<span>.</span></h2>
+          <dl>
+            <% @data.fetch('metrics').values_at(0, 2, 4).each do |metric| -%>
+            <div><dt><%= escape(metric.fetch('label')) %></dt><dd><%= escape("#{metric['prefix']}#{metric.fetch('value')}#{metric.fetch('suffix')}") %></dd></div>
+            <% end -%>
+          </dl>
+          <a class="text-link" href="#work">Explore the case studies</a>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <section class="container block" id="work" aria-labelledby="work-title">
     <div class="section-head">

@@ -81,69 +81,55 @@ if (showcase) {
   });
 }
 
-const hero = document.querySelector("[data-hero]");
-if (hero) {
-  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-  const rack = hero.querySelector("[data-hero-rack]");
-  let pointerX = 0;
-  let pointerY = 0;
-  let heroFrame = null;
+const story = document.querySelector("[data-story]");
+if (story) {
+  const motion = window.matchMedia("(min-width: 53.01rem) and (prefers-reduced-motion: no-preference)");
+  const intro = story.querySelector("[data-story-intro]");
+  const rack = story.querySelector("[data-story-object]");
+  let frame = null;
   let lastPaint = null;
-  let current = [0, 0, 0];
+  let progress = 0;
 
-  function paintHero(now) {
-    heroFrame = null;
-    if (!motion.matches) {
-      rack.style.removeProperty("--rack-x");
-      rack.style.removeProperty("--rack-y");
-      rack.style.removeProperty("--rack-tilt");
-      current = [0, 0, 0];
-      lastPaint = null;
-      return;
-    }
-
-    const { top, height } = hero.getBoundingClientRect();
-    if (top + height <= 0) {
-      lastPaint = null;
-      return;
-    }
-
-    const progress = Math.max(0, -top / height);
-    const targets = [pointerX * 12, pointerY * 9 + progress * 38, pointerX * 3 + progress * 4];
+  function renderStory(now) {
+    frame = null;
+    const { top, height } = intro.getBoundingClientRect();
+    const target = Math.max(0, Math.min(1, (-top / height - 0.12) / 0.62));
     const elapsed = lastPaint === null ? 16 : Math.min(now - lastPaint, 40);
-    const blend = 1 - Math.exp(-elapsed / 125);
-    current = current.map((value, index) => {
-      const distance = targets[index] - value;
-      return Math.abs(distance) < 0.035 ? targets[index] : value + distance * blend;
-    });
+    const difference = target - progress;
+    progress = Math.abs(difference) < 0.002 ? target : progress + difference * (1 - Math.exp(-elapsed / 100));
 
-    rack.style.setProperty("--rack-x", `${current[0]}px`);
-    rack.style.setProperty("--rack-y", `${current[1]}px`);
-    rack.style.setProperty("--rack-tilt", `${current[2]}deg`);
-    const moving = current.some((value, index) => value !== targets[index]);
-    lastPaint = moving ? now : null;
-    if (moving) scheduleHero();
+    const travel = Math.min(window.innerWidth * 0.46, 552);
+    rack.style.setProperty("--rack-x", `${-progress * travel}px`);
+    rack.style.setProperty("--rack-y", `${-Math.sin(progress * Math.PI) * 24}px`);
+    rack.style.setProperty("--rack-tilt", `${-progress * 6}deg`);
+    rack.style.setProperty("--rack-scale", String(1 - progress * 0.14));
+
+    lastPaint = progress === target ? null : now;
+    if (lastPaint !== null) scheduleStory();
   }
 
-  function scheduleHero() {
-    if (heroFrame === null) heroFrame = window.requestAnimationFrame(paintHero);
+  function scheduleStory() {
+    if (motion.matches && frame === null) frame = window.requestAnimationFrame(renderStory);
   }
 
-  hero.addEventListener("pointermove", (event) => {
-    if (!motion.matches || event.pointerType !== "mouse") return;
-    const { left, top, width, height } = hero.getBoundingClientRect();
-    pointerX = (event.clientX - left) / width - 0.5;
-    pointerY = (event.clientY - top) / height - 0.5;
-    scheduleHero();
-  });
-  hero.addEventListener("pointerleave", () => {
-    pointerX = 0;
-    pointerY = 0;
-    scheduleHero();
-  });
-  window.addEventListener("scroll", scheduleHero, { passive: true });
-  window.addEventListener("resize", scheduleHero);
-  window.addEventListener("pageshow", scheduleHero);
-  motion.addEventListener("change", scheduleHero);
-  scheduleHero();
+  function setStoryMode() {
+    story.classList.toggle("is-animated", motion.matches);
+    if (motion.matches) {
+      scheduleStory();
+      return;
+    }
+    if (frame !== null) window.cancelAnimationFrame(frame);
+    frame = null;
+    lastPaint = null;
+    progress = 0;
+    for (const property of ["--rack-x", "--rack-y", "--rack-tilt", "--rack-scale"]) {
+      rack.style.removeProperty(property);
+    }
+  }
+
+  window.addEventListener("scroll", scheduleStory, { passive: true });
+  window.addEventListener("resize", scheduleStory);
+  window.addEventListener("pageshow", scheduleStory);
+  motion.addEventListener("change", setStoryMode);
+  setStoryMode();
 }
