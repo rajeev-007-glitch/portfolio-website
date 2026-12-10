@@ -88,21 +88,41 @@ if (hero) {
   let pointerX = 0;
   let pointerY = 0;
   let heroFrame = null;
+  let lastPaint = null;
+  let current = [0, 0, 0];
 
-  function paintHero() {
+  function paintHero(now) {
     heroFrame = null;
     if (!motion.matches) {
       rack.style.removeProperty("--rack-x");
       rack.style.removeProperty("--rack-y");
       rack.style.removeProperty("--rack-tilt");
+      current = [0, 0, 0];
+      lastPaint = null;
       return;
     }
+
     const { top, height } = hero.getBoundingClientRect();
-    if (top + height <= 0) return;
-    const progress = Math.min(1, Math.max(0, -top / height));
-    rack.style.setProperty("--rack-x", `${pointerX * 15}px`);
-    rack.style.setProperty("--rack-y", `${pointerY * 12 + progress * 58}px`);
-    rack.style.setProperty("--rack-tilt", `${pointerX * 4 + progress * 9}deg`);
+    if (top + height <= 0) {
+      lastPaint = null;
+      return;
+    }
+
+    const progress = Math.max(0, -top / height);
+    const targets = [pointerX * 12, pointerY * 9 + progress * 38, pointerX * 3 + progress * 4];
+    const elapsed = lastPaint === null ? 16 : Math.min(now - lastPaint, 40);
+    const blend = 1 - Math.exp(-elapsed / 125);
+    current = current.map((value, index) => {
+      const distance = targets[index] - value;
+      return Math.abs(distance) < 0.035 ? targets[index] : value + distance * blend;
+    });
+
+    rack.style.setProperty("--rack-x", `${current[0]}px`);
+    rack.style.setProperty("--rack-y", `${current[1]}px`);
+    rack.style.setProperty("--rack-tilt", `${current[2]}deg`);
+    const moving = current.some((value, index) => value !== targets[index]);
+    lastPaint = moving ? now : null;
+    if (moving) scheduleHero();
   }
 
   function scheduleHero() {
@@ -122,6 +142,8 @@ if (hero) {
     scheduleHero();
   });
   window.addEventListener("scroll", scheduleHero, { passive: true });
+  window.addEventListener("resize", scheduleHero);
+  window.addEventListener("pageshow", scheduleHero);
   motion.addEventListener("change", scheduleHero);
   scheduleHero();
 }
