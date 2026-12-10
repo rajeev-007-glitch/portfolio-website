@@ -1,0 +1,136 @@
+<main id="main">
+  <section id="top" class="container hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="kicker"><span></span> DevOps &amp; Site Reliability Engineer</p>
+      <h1 id="hero-title">I build and run<br class="desktop-break"> reliable <em>cloud<br class="desktop-break"> platforms.</em></h1>
+      <p class="lede">I’m Rajeev Singh Jadon. I work on Kubernetes, infrastructure migrations, observability, and the tools engineers use to run production.</p>
+      <div class="actions">
+        <a class="button primary" href="#work">Explore my work</a>
+        <a class="button secondary" href="./blog/">Read the blog</a>
+      </div>
+    </div>
+    <figure class="topology" aria-labelledby="topology-title">
+      <figcaption id="topology-title"><span class="topology-icon" aria-hidden="true">⊞</span> Cloud platform architecture <span class="topology-label">AWS</span></figcaption>
+      <div class="topology-grid">
+        <div class="topology-node ingress"><strong>Infrastructure delivery</strong><small>Terraform · GitLab CI</small></div>
+        <div class="topology-node cluster"><strong>Kubernetes</strong><small>Amazon EKS</small></div>
+        <div class="topology-branches">
+          <div class="topology-node"><strong>Data</strong><small>Amazon RDS</small></div>
+          <div class="topology-node"><strong>Observability</strong><small>Grafana</small></div>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <section id="impact" class="container impact" aria-label="Engineering impact">
+    <dl>
+      <% @data.fetch('metrics').values_at(0, 2, 4).each do |metric| -%>
+      <div><dt><%= escape(metric.fetch('label')) %></dt><dd><%= escape("#{metric['prefix']}#{metric.fetch('value')}#{metric.fetch('suffix')}") %></dd></div>
+      <% end -%>
+    </dl>
+  </section>
+
+  <section class="container block" id="work" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title">Selected work</h2>
+      <p>Infrastructure migrations, production reliability and platform automation.</p>
+    </div>
+    <div class="work-grid">
+      <% studies = @data.fetch('caseStudies') -%>
+      <% studies.values_at(3, 0, 1, 2, 4, 5).each_with_index do |study, index| -%>
+      <article id="cs-<%= escape(study.fetch('id')) %>" class="case<%= ' featured' if index.zero? %>">
+        <p class="case-outcome"><%= escape(study.fetch('headline')) %></p>
+        <h3><%= escape(study.fetch('title')) %></h3>
+        <p><%= escape(study.fetch('outcome')) %></p>
+        <%= tags(study.fetch('tech')) %>
+        <details><summary>Project details</summary>
+          <p><%= escape(study.fetch('context')) %></p>
+          <p><%= escape(study.fetch('action')) %></p>
+        </details>
+        <% if study['href'] -%>
+        <a class="text-link" href="<%= relative(path, "#{study.fetch('href').delete_prefix('/')}/") %>">Read the full case study</a>
+        <% end -%>
+      </article>
+      <% end -%>
+    </div>
+    <div class="project-notes">
+      <details id="incident-platform">
+        <summary>Automated Incident Management Platform</summary>
+        <p>A Python service on EKS coordinates the incident lifecycle in Slack and persists incident data, metrics and audit trails in PostgreSQL.</p>
+        <ol class="step-list">
+          <% @data.fetch('incidentFlow').each do |step| -%>
+          <li><strong><%= escape(step.fetch('step')) %></strong> <%= escape(step.fetch('detail')) %></li>
+          <% end -%>
+        </ol>
+        <%= tags(@data.fetch('incidentTech')) %>
+      </details>
+      <details id="platform-bot">
+        <summary>Platform Intelligence Bot</summary>
+        <p>An internal Slack assistant that draws on runbooks, incident histories and resolved tickets. It surfaces relevant debugging steps and previous solutions in active support threads.</p>
+      </details>
+      <details id="instrumentation">
+        <summary>Application Instrumentation SDK</summary>
+        <p>Internal Node.js and Python packages publish custom metrics, structured logs and traces with consistent names so teams can query them through Grafana.</p>
+        <%= tags(['Node.js', 'Python', 'Prometheus', 'Loki', 'Tempo', 'Grafana']) %>
+      </details>
+    </div>
+  </section>
+
+  <section class="writing-band" id="writing" aria-labelledby="writing-title">
+    <div class="container block">
+      <div class="section-head has-link">
+        <div><h2 id="writing-title">Field notes</h2><p>What I’ve learned building and operating production systems.</p></div>
+        <a class="button secondary" href="./blog/">All writing</a>
+      </div>
+      <div class="post-list"><%= cards(@posts.first(3), path) %></div>
+    </div>
+  </section>
+
+  <section class="container block" id="about" aria-labelledby="about-title">
+    <div class="section-head">
+      <h2 id="about-title">Experience</h2>
+      <p><%= escape(@profile.fetch('positioning')) %></p>
+    </div>
+    <div class="about-grid">
+      <div class="timeline" id="experience">
+        <% @data.fetch('experience').each do |role| -%>
+        <article>
+          <p class="metadata"><%= escape(role.fetch('period')) %> · <%= escape(role.fetch('location')) %></p>
+          <h3><%= escape(role.fetch('role')) %></h3>
+          <p class="company"><%= escape(role.fetch('company')) %></p>
+          <p><%= escape(role.fetch('summary')) %></p>
+          <details><summary>Responsibilities and outcomes</summary>
+            <ul><% (role.fetch('highlights') + role.fetch('more')).each do |item| -%><li><%= escape(item) %></li><% end -%></ul>
+          </details>
+        </article>
+        <% end -%>
+      </div>
+      <aside class="credentials" aria-label="Skills and credentials">
+        <h3 id="certifications">AWS certifications</h3>
+        <ul class="certs"><% @data.fetch('certifications').each do |cert| -%><li><%= escape(cert.fetch('name')) %> <small><%= escape(cert.fetch('level')) %></small></li><% end -%></ul>
+        <details id="stack"><summary>Technical stack</summary><dl><% @data.fetch('stack').each do |group| -%>
+          <dt><%= escape(group.fetch('category')) %></dt><dd><%= escape(group.fetch('items').join(', ')) %></dd>
+        <% end -%></dl></details>
+        <details><summary>Education</summary><p><strong><%= escape(@data.fetch('education').fetch('degree')) %></strong></p><p><%= escape(@data.fetch('education').fetch('school')) %> · <%= escape(@data.fetch('education').fetch('period')) %> · <%= escape(@data.fetch('education').fetch('grade')) %></p></details>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container block contact" id="contact" aria-labelledby="contact-title">
+    <div>
+      <h2 id="contact-title">Get in touch.</h2>
+      <p>Working on a platform build, a migration, or an observability problem? Tell me what you’re working on.</p>
+      <a class="text-link" href="mailto:<%= escape(@profile.fetch('email')) %>"><%= escape(@profile.fetch('email')) %></a>
+    </div>
+    <form class="contact-form" method="post" action="<%= escape(@form_url) %>">
+      <div class="form-pair">
+        <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="255"></label>
+      </div>
+      <label>Company <small>(optional)</small><input name="company" autocomplete="organization" maxlength="120"></label>
+      <label>Subject<input name="subject" required maxlength="150"></label>
+      <label>Message<textarea name="message" required minlength="10" maxlength="2000" rows="4"></textarea></label>
+      <button class="button primary" type="submit">Send message</button>
+    </form>
+  </section>
+</main>

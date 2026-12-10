@@ -1,0 +1,23 @@
+<main class="container listing" id="main">
+  <header class="page-intro">
+    <h1>Field notes<span>.</span></h1>
+    <p class="lede">Technical writing on Kubernetes, AWS, observability and the work of keeping production reliable.</p>
+  </header>
+  <% if @posts.empty? -%>
+    <p>No posts yet.</p>
+  <% else -%>
+    <div class="filters" data-blog-filters hidden>
+      <label>Search articles<input type="search" data-search placeholder="Search titles and topics"></label>
+      <label>Topic
+        <select data-topic>
+          <option value="">All topics</option>
+          <% @posts.flat_map { |entry| entry.fetch('tags') }.uniq.sort.each do |tag| -%>
+          <option><%= escape(tag) %></option>
+          <% end -%>
+        </select>
+      </label>
+    </div>
+    <p class="empty" data-no-results role="status" hidden>No posts match your search.</p>
+    <section class="post-list" aria-label="Articles"><%= cards(@posts, path) %></section>
+  <% end -%>
+</main>

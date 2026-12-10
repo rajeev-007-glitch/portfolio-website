@@ -1,0 +1,9 @@
+<article class="post-card" data-post>
+  <div class="post-meta metadata">
+    <time datetime="<%= post.fetch('date').iso8601 %>"><%= date_label(post.fetch('date')) %></time>
+    <span><%= post.fetch('minutes') %> min read</span>
+  </div>
+  <h3><a href="<%= relative(path, post_path(post)) %>"><%= escape(post.fetch('title')) %></a></h3>
+  <p><%= escape(post.fetch('description')) %></p>
+  <%= tags(post.fetch('tags')) %>
+</article>

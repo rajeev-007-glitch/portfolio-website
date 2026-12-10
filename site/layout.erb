@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= escape(title) %></title>
+  <meta name="description" content="<%= escape(description) %>">
+  <meta name="author" content="<%= NAME %>">
+  <meta name="theme-color" content="#f4f6fa">
+  <meta property="og:site_name" content="<%= NAME %>">
+  <meta property="og:type" content="<%= post ? 'article' : 'website' %>">
+  <meta property="og:title" content="<%= escape(title) %>">
+  <meta property="og:description" content="<%= escape(description) %>">
+  <% unless @site_url.empty? -%>
+  <link rel="canonical" href="<%= escape(absolute(canonical)) %>">
+  <meta property="og:url" content="<%= escape(absolute(canonical)) %>">
+  <meta property="og:image" content="<%= escape(absolute('og-image.jpg')) %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="<%= NAME %> — Writing" href="<%= relative(path, 'feed.xml') %>">
+  <% end -%>
+  <% if post -%>
+  <meta property="article:published_time" content="<%= post.fetch('date').iso8601 %>">
+  <% end -%>
+  <link rel="icon" href="<%= relative(path, 'favicon.png') %>" type="image/png">
+  <link rel="stylesheet" href="<%= relative(path, 'site.css') %>">
+  <script src="<%= relative(path, 'site.js') %>" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="<%= relative(path, '') %>" <%= 'aria-current="page"' if section == 'home' %>><span class="brand-mark" aria-hidden="true">R</span> <span>Rajeev<span class="brand-last"> Singh Jadon</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="<%= relative(path, '#work') %>">Work</a>
+        <a href="<%= relative(path, 'blog/') %>" <%= 'aria-current="page"' if section == 'blog' && !post %>>Writing</a>
+        <a href="<%= relative(path, '#about') %>">About</a>
+        <a class="nav-contact" href="<%= relative(path, '#contact') %>">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <%= content %>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong><%= NAME %></strong><span><%= escape(@profile.fetch('location')) %></span></p>
+      <nav aria-label="Social and publishing links">
+        <a href="<%= escape(@profile.fetch('github')) %>">GitHub</a>
+        <a href="<%= escape(@profile.fetch('linkedin')) %>">LinkedIn</a>
+        <% unless @site_url.empty? -%><a href="<%= relative(path, 'feed.xml') %>">RSS</a><% end -%>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
