@@ -29,3 +29,54 @@ if (filters) {
   updateResults();
   window.addEventListener("pageshow", updateResults);
 }
+
+const showcase = document.querySelector("[data-work-showcase]");
+if (showcase) {
+  const projects = Array.from(showcase.querySelectorAll("[data-case]"));
+  const diagram = showcase.querySelector("[data-work-diagram]");
+  let active;
+  let frame = null;
+
+  function activate(project) {
+    if (project === active) return;
+    active?.classList.remove("is-active");
+    project.classList.add("is-active");
+    const figure = project.querySelector("[data-case-diagram]").cloneNode(true);
+    diagram.replaceChildren(figure);
+    active = project;
+  }
+
+  function followScroll() {
+    frame = null;
+    const readingLine = Math.min(window.innerHeight * 0.34, 280);
+    let nearest = projects[0];
+    let nearestDistance = Infinity;
+
+    for (const project of projects) {
+      const { top, bottom } = project.getBoundingClientRect();
+      const distance = Math.max(top - readingLine, readingLine - bottom, 0);
+      if (distance < nearestDistance) {
+        nearest = project;
+        nearestDistance = distance;
+      }
+    }
+
+    activate(nearest);
+  }
+
+  function scheduleScrollUpdate() {
+    if (frame === null) frame = window.requestAnimationFrame(followScroll);
+  }
+
+  followScroll();
+  showcase.classList.add("is-enhanced");
+  scheduleScrollUpdate();
+  window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+  window.addEventListener("resize", scheduleScrollUpdate);
+  window.addEventListener("pageshow", scheduleScrollUpdate);
+  showcase.addEventListener("toggle", scheduleScrollUpdate, true);
+  showcase.addEventListener("focusin", (event) => {
+    const project = event.target.closest("[data-case]");
+    if (project) activate(project);
+  });
+}

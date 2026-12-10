@@ -15,6 +15,20 @@
         "Amazon EKS",
         "Terraform",
         "GitLab CI"
+      ],
+      "diagram": [
+        [
+          "Self-hosted clusters",
+          "Kubernetes v1.22"
+        ],
+        [
+          "Fleet migration",
+          "Terraform and GitLab CI"
+        ],
+        [
+          "Amazon EKS",
+          "Managed fleet on v1.34"
+        ]
       ]
     },
     {
@@ -32,6 +46,20 @@
         "MySQL",
         "Amazon RDS",
         "Terraform"
+      ],
+      "diagram": [
+        [
+          "Source databases",
+          "PostgreSQL 7 on RDS"
+        ],
+        [
+          "Migration",
+          "150 databases moved"
+        ],
+        [
+          "Target databases",
+          "PostgreSQL 17 on RDS"
+        ]
       ]
     },
     {
@@ -48,6 +76,20 @@
         "AWS CodeArtifact",
         "Nexus",
         "GitLab CI"
+      ],
+      "diagram": [
+        [
+          "Self-hosted Nexus",
+          "2 TB of stored artifacts"
+        ],
+        [
+          "Package migration",
+          "Stale packages removed"
+        ],
+        [
+          "AWS CodeArtifact",
+          "100 GB of stored artifacts"
+        ]
       ]
     },
     {
@@ -67,6 +109,20 @@
         "Grafana",
         "New Relic",
         "Sentry"
+      ],
+      "diagram": [
+        [
+          "Workloads",
+          "Logs, metrics and traces"
+        ],
+        [
+          "Signal backends",
+          "Loki, Prometheus and Tempo"
+        ],
+        [
+          "Grafana",
+          "Dashboards and alerting"
+        ]
       ]
     },
     {
@@ -87,6 +143,20 @@
         "EKS",
         "GitLab CI",
         "PHP"
+      ],
+      "diagram": [
+        [
+          "Legacy services",
+          "EC2, PHP and Jenkins"
+        ],
+        [
+          "Delivery pipeline",
+          "Standardized GitLab CI"
+        ],
+        [
+          "Modern workloads",
+          "Amazon EKS and Lambda"
+        ]
       ]
     },
     {
@@ -108,7 +178,21 @@
         "Lambda",
         "Terraform"
       ],
-      "href": "/blog/kubernetes-node-debug-automation"
+      "href": "/blog/kubernetes-node-debug-automation",
+      "diagram": [
+        [
+          "Node alert",
+          "Grafana and Loki"
+        ],
+        [
+          "Collection jobs",
+          "SQS and KEDA"
+        ],
+        [
+          "Evidence bundle",
+          "Object storage and retry handling"
+        ]
+      ]
     }
   ],
   "certifications": [
