@@ -18,14 +18,17 @@
       ],
       "diagram": [
         [
+          "cluster",
           "Self-hosted clusters",
           "Kubernetes v1.22"
         ],
         [
+          "queue",
           "Fleet migration",
           "Terraform and GitLab CI"
         ],
         [
+          "aws",
           "Amazon EKS",
           "Managed fleet on v1.34"
         ]
@@ -49,14 +52,17 @@
       ],
       "diagram": [
         [
+          "database",
           "Source databases",
           "PostgreSQL 7 on RDS"
         ],
         [
+          "queue",
           "Migration",
           "150 databases moved"
         ],
         [
+          "database",
           "Target databases",
           "PostgreSQL 17 on RDS"
         ]
@@ -79,14 +85,17 @@
       ],
       "diagram": [
         [
+          "database",
           "Self-hosted Nexus",
           "2 TB of stored artifacts"
         ],
         [
+          "queue",
           "Package migration",
           "Stale packages removed"
         ],
         [
+          "aws",
           "AWS CodeArtifact",
           "100 GB of stored artifacts"
         ]
@@ -112,14 +121,17 @@
       ],
       "diagram": [
         [
+          "cluster",
           "Workloads",
           "Logs, metrics and traces"
         ],
         [
+          "signals",
           "Signal backends",
           "Loki, Prometheus and Tempo"
         ],
         [
+          "dashboard",
           "Grafana",
           "Dashboards and alerting"
         ]
@@ -146,14 +158,17 @@
       ],
       "diagram": [
         [
+          "cloud",
           "Legacy services",
           "EC2, PHP and Jenkins"
         ],
         [
+          "queue",
           "Delivery pipeline",
           "Standardized GitLab CI"
         ],
         [
+          "cluster",
           "Modern workloads",
           "Amazon EKS and Lambda"
         ]
@@ -181,14 +196,17 @@
       "href": "/blog/kubernetes-node-debug-automation",
       "diagram": [
         [
+          "signals",
           "Node alert",
           "Grafana and Loki"
         ],
         [
+          "queue",
           "Collection jobs",
           "SQS and KEDA"
         ],
         [
+          "cloud",
           "Evidence bundle",
           "Object storage and retry handling"
         ]
