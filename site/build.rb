@@ -55,7 +55,7 @@ class Site
   FRONT_MATTER = /\A---\s*\n(.*?)\n---\s*\n(.*)\z/m
 
   def initialize
-    @data = JSON.parse(File.read(File.join(__dir__, "portfolio.json")))
+    @data = JSON.parse(File.read(File.join(__dir__, "portfolio.json"), encoding: "UTF-8"))
     @profile = @data.fetch("profile")
     production_host = ENV.fetch("VERCEL_PROJECT_PRODUCTION_URL", "")
     default_url = production_host.empty? ? "" : "https://#{production_host}"
@@ -168,7 +168,8 @@ class Site
   end
 
   def template(name, context)
-    ERB.new(File.read(File.join(__dir__, "#{name}.erb")), trim_mode: "-").result(context)
+    source = File.read(File.join(__dir__, "#{name}.erb"), encoding: "UTF-8")
+    ERB.new(source, trim_mode: "-").result(context)
   end
 
   def layout(view, title, description, path:, section: nil, canonical: path, post: nil)
