@@ -80,3 +80,48 @@ if (showcase) {
     if (project) activate(project);
   });
 }
+
+const hero = document.querySelector("[data-hero]");
+if (hero) {
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  const rack = hero.querySelector("[data-hero-rack]");
+  let pointerX = 0;
+  let pointerY = 0;
+  let heroFrame = null;
+
+  function paintHero() {
+    heroFrame = null;
+    if (!motion.matches) {
+      rack.style.removeProperty("--rack-x");
+      rack.style.removeProperty("--rack-y");
+      rack.style.removeProperty("--rack-tilt");
+      return;
+    }
+    const { top, height } = hero.getBoundingClientRect();
+    if (top + height <= 0) return;
+    const progress = Math.min(1, Math.max(0, -top / height));
+    rack.style.setProperty("--rack-x", `${pointerX * 15}px`);
+    rack.style.setProperty("--rack-y", `${pointerY * 12 + progress * 58}px`);
+    rack.style.setProperty("--rack-tilt", `${pointerX * 4 + progress * 9}deg`);
+  }
+
+  function scheduleHero() {
+    if (heroFrame === null) heroFrame = window.requestAnimationFrame(paintHero);
+  }
+
+  hero.addEventListener("pointermove", (event) => {
+    if (!motion.matches || event.pointerType !== "mouse") return;
+    const { left, top, width, height } = hero.getBoundingClientRect();
+    pointerX = (event.clientX - left) / width - 0.5;
+    pointerY = (event.clientY - top) / height - 0.5;
+    scheduleHero();
+  });
+  hero.addEventListener("pointerleave", () => {
+    pointerX = 0;
+    pointerY = 0;
+    scheduleHero();
+  });
+  window.addEventListener("scroll", scheduleHero, { passive: true });
+  motion.addEventListener("change", scheduleHero);
+  scheduleHero();
+}

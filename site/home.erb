@@ -1,29 +1,27 @@
 <main id="main">
-  <section id="top" class="container hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="kicker"><span></span> DevOps &amp; Site Reliability Engineer</p>
-      <h1 id="hero-title">I build and run<br class="desktop-break"> reliable <em>cloud<br class="desktop-break"> platforms.</em></h1>
-      <p class="lede">I’m Rajeev Singh Jadon. I work on Kubernetes, infrastructure migrations, observability, and the tools engineers use to run production.</p>
-      <div class="actions">
-        <a class="button primary" href="#work">Explore my work</a>
-        <a class="button secondary" href="./blog/">Read the blog</a>
-      </div>
-    </div>
-    <figure class="topology" aria-labelledby="topology-title">
-      <figcaption id="topology-title"><span class="topology-icon" aria-hidden="true">⊞</span> Cloud platform architecture <span class="topology-label">AWS</span></figcaption>
-      <div class="topology-grid">
-        <div class="topology-node ingress"><strong>Infrastructure delivery</strong><small>Terraform · GitLab CI</small></div>
-        <div class="topology-node cluster"><strong>Kubernetes</strong><small>Amazon EKS</small></div>
-        <div class="topology-branches">
-          <div class="topology-node"><strong>Data</strong><small>Amazon RDS</small></div>
-          <div class="topology-node"><strong>Observability</strong><small>Grafana</small></div>
+  <section id="top" class="hero-stage" aria-labelledby="hero-title" data-hero>
+    <div class="container hero">
+      <div class="hero-copy">
+        <p class="kicker">DevOps &amp; Site Reliability Engineer</p>
+        <h1 id="hero-title">Cloud<br>reliability<span>.</span></h1>
+        <p class="lede">I’m Rajeev Singh Jadon. I build and operate Kubernetes platforms, migrate infrastructure, and help teams see what’s happening in production.</p>
+        <div class="actions">
+          <a class="button primary" href="#work">Explore my work</a>
+          <a class="button secondary" href="./blog/">Read the blog</a>
         </div>
       </div>
-    </figure>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-rings"></div>
+        <img class="hero-rack" data-hero-rack src="./compute-rack.png"
+          srcset="./compute-rack-small.png 560w, ./compute-rack.png 960w"
+          sizes="(max-width: 736px) 85vw, 46vw" width="960" height="960"
+          fetchpriority="high" alt="">
+      </div>
+    </div>
   </section>
 
-  <section id="impact" class="container impact" aria-label="Engineering impact">
-    <dl>
+  <section id="impact" class="impact" aria-label="Engineering impact">
+    <dl class="container">
       <% @data.fetch('metrics').values_at(0, 2, 4).each do |metric| -%>
       <div><dt><%= escape(metric.fetch('label')) %></dt><dd><%= escape("#{metric['prefix']}#{metric.fetch('value')}#{metric.fetch('suffix')}") %></dd></div>
       <% end -%>
@@ -32,7 +30,7 @@
 
   <section class="container block" id="work" aria-labelledby="work-title">
     <div class="section-head">
-      <h2 id="work-title">Selected work</h2>
+      <h2 id="work-title">Selected work<span>.</span></h2>
       <p>Infrastructure migrations, production reliability and platform automation.</p>
     </div>
     <div class="work-showcase" data-work-showcase>
@@ -93,7 +91,7 @@
   <section class="writing-band" id="writing" aria-labelledby="writing-title">
     <div class="container block">
       <div class="section-head has-link">
-        <div><h2 id="writing-title">Field notes</h2><p>What I’ve learned building and operating production systems.</p></div>
+        <div><h2 id="writing-title">Field notes<span>.</span></h2><p>Technical writing about what I’ve learned operating production systems.</p></div>
         <a class="button secondary" href="./blog/">All writing</a>
       </div>
       <div class="post-list"><%= cards(@posts.first(3), path) %></div>
@@ -102,7 +100,7 @@
 
   <section class="container block" id="about" aria-labelledby="about-title">
     <div class="section-head">
-      <h2 id="about-title">Experience</h2>
+      <h2 id="about-title">Experience<span>.</span></h2>
       <p><%= escape(@profile.fetch('positioning')) %></p>
     </div>
     <div class="about-grid">
@@ -132,7 +130,7 @@
 
   <section class="container block contact" id="contact" aria-labelledby="contact-title">
     <div>
-      <h2 id="contact-title">Get in touch.</h2>
+      <h2 id="contact-title">Get in touch<span>.</span></h2>
       <p>Working on a platform build, a migration, or an observability problem? Tell me what you’re working on.</p>
       <a class="text-link" href="mailto:<%= escape(@profile.fetch('email')) %>"><%= escape(@profile.fetch('email')) %></a>
     </div>
